@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-primary-light: #eef2ff;
+  --color-secondary: #0ea5e9;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-muted: #94a3b8;
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-bg text-text antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-hover focus-visible:ring-primary;
+  }
+  .btn-secondary {
+    @apply btn bg-secondary text-white hover:bg-sky-600 focus-visible:ring-secondary;
+  }
+  .btn-outline {
+    @apply btn border border-border bg-surface text-text hover:bg-muted/50 focus-visible:ring-muted;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-text hover:bg-muted/50 focus-visible:ring-muted;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-red-600 focus-visible:ring-danger;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  .card {
+    @apply bg-surface border border-border rounded-xl shadow-sm;
+  }
+  .card-header {
+    @apply px-6 py-4 border-b border-border;
+  }
+  .card-body {
+    @apply p-6;
+  }
+  .card-footer {
+    @apply px-6 py-4 border-t border-border bg-muted/30 rounded-b-xl;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-border bg-surface px-4 py-2.5 text-sm text-text placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors disabled:bg-muted/50 disabled:cursor-not-allowed;
+  }
+  .label {
+    @apply block text-sm font-medium text-text mb-1.5;
+  }
+  .select {
+    @apply input appearance-none bg-no-repeat bg-right pr-10;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .badge-primary {
+    @apply badge bg-primary-light text-primary;
+  }
+  .badge-success {
+    @apply badge bg-green-50 text-green-700;
+  }
+  .badge-warning {
+    @apply badge bg-amber-50 text-amber-700;
+  }
+  .badge-danger {
+    @apply badge bg-red-50 text-red-700;
+  }
+  .badge-muted {
+    @apply badge bg-muted/20 text-muted;
+  }
+
+  .table-container {
+    @apply overflow-x-auto rounded-lg border border-border;
+  }
+  .table {
+    @apply w-full text-sm;
+  }
+  .table th {
+    @apply px-4 py-3 text-left font-medium text-muted bg-muted/30 border-b border-border;
+  }
+  .table td {
+    @apply px-4 py-3 border-b border-border;
+  }
+  .table tr:last-child td {
+    @apply border-b-0;
+  }
+  .table tbody tr {
+    @apply hover:bg-muted/30 transition-colors;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-text-muted hover:bg-muted/50 hover:text-text transition-colors;
+  }
+  .sidebar-link-active {
+    @apply bg-primary-light text-primary;
+  }
+
+  .stat-card {
+    @apply card p-6;
+  }
+  .stat-value {
+    @apply text-3xl font-bold text-text;
+  }
+  .stat-label {
+    @apply text-sm text-muted mt-1;
+  }
+  .stat-trend {
+    @apply flex items-center gap-1 text-sm mt-2;
+  }
+  .stat-trend-up {
+    @apply text-success;
+  }
+  .stat-trend-down {
+    @apply text-danger;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4;
+  }
+  .modal {
+    @apply bg-surface rounded-2xl shadow-xl max-h-[90vh] overflow-auto w-full max-w-2xl;
+  }
+  .modal-header {
+    @apply flex items-center justify-between px-6 py-4 border-b border-border;
+  }
+  .modal-body {
+    @apply p-6;
+  }
+  .modal-footer {
+    @apply flex items-center justify-end gap-3 px-6 py-4 border-t border-border;
+  }
+
+  .page-header {
+    @apply flex items-center justify-between mb-6;
+  }
+  .page-title {
+    @apply text-2xl font-semibold text-text;
+  }
+  .page-subtitle {
+    @apply text-muted text-sm;
+  }
+
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-16 text-center;
+  }
+  .empty-state-icon {
+    @apply text-muted/50 mb-4;
+  }
+  .empty-state-title {
+    @apply text-lg font-medium text-text;
+  }
+  .empty-state-description {
+    @apply text-muted text-sm mt-1 max-w-xs;
+  }
+}
